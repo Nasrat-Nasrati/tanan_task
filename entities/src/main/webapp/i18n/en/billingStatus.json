@@ -1,0 +1,10 @@
+{
+  "tananTaskApp": {
+    "BillingStatus": {
+      "null": "",
+      "PENDING": "PENDING",
+      "PAID": "PAID",
+      "OVERDUE": "OVERDUE"
+    }
+  }
+}

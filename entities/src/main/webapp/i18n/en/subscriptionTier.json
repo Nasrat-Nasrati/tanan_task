@@ -1,0 +1,10 @@
+{
+  "tananTaskApp": {
+    "SubscriptionTier": {
+      "null": "",
+      "BASIC": "BASIC",
+      "PROFESSIONAL": "PROFESSIONAL",
+      "ENTERPRISE": "ENTERPRISE"
+    }
+  }
+}

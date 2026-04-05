@@ -1,0 +1,34 @@
+{
+  "tananTaskApp": {
+    "billing": {
+      "home": {
+        "title": "Billings",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Billing",
+        "createOrEditLabel": "Create or edit a Billing",
+        "notFound": "No Billings found"
+      },
+      "created": "A new Billing is created with identifier {{ param }}",
+      "updated": "A Billing is updated with identifier {{ param }}",
+      "deleted": "A Billing is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Billing {{ id }}?"
+      },
+      "detail": {
+        "title": "Billing"
+      },
+      "id": "ID",
+      "periodStart": "Period Start",
+      "periodEnd": "Period End",
+      "apiCalls": "Api Calls",
+      "activeUsers": "Active Users",
+      "totalTasks": "Total Tasks",
+      "creditsUsed": "Credits Used",
+      "estimatedCost": "Estimated Cost",
+      "status": "Status",
+      "dueDate": "Due Date",
+      "paidAt": "Paid At",
+      "tenant": "Tenant"
+    }
+  }
+}

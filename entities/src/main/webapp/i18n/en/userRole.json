@@ -1,0 +1,10 @@
+{
+  "tananTaskApp": {
+    "UserRole": {
+      "null": "",
+      "ADMIN": "ADMIN",
+      "MANAGER": "MANAGER",
+      "USER": "USER"
+    }
+  }
+}

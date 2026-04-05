@@ -1,0 +1,117 @@
+application {
+  config {
+    baseName tanan_task
+    packageName com.tanan.task
+    applicationType monolith
+    authenticationType jwt
+    databaseType sql
+    devDatabaseType h2Disk
+    prodDatabaseType postgresql
+    buildTool maven
+    clientFramework react
+    serverPort 8080
+    enableTranslation true
+    nativeLanguage en
+    languages [en, fa]
+  }
+  entities Task, AppUser, Tenant, Usage, Billing
+}
+
+enum SubscriptionTier {
+  BASIC, PROFESSIONAL, ENTERPRISE
+}
+
+enum UserRole {
+  ADMIN, MANAGER, USER
+}
+
+enum TaskPriority {
+  LOW, MEDIUM, HIGH, URGENT
+}
+
+enum TaskStatus {
+  PENDING, IN_PROGRESS, COMPLETED, CANCELLED
+}
+
+enum BillingStatus {
+  PENDING, PAID, OVERDUE
+}
+
+entity Tenant {
+  name String required maxlength(100)
+  subdomain String required unique maxlength(50) pattern(/^[a-z0-9-]+$/)
+  createdAt Instant required
+  updatedAt Instant
+  isActive Boolean required
+  subscriptionTier SubscriptionTier required
+}
+
+entity AppUser {
+  email String required unique maxlength(100) pattern(/^[^@\s]+@[^@\s]+\.[^@\s]+$/)
+  passwordHash String required maxlength(255)
+  fullName String required maxlength(150)
+  role UserRole required
+  isActive Boolean required
+  lastLogin Instant
+  createdBy String
+  createdDate Instant
+  lastModifiedBy String
+  lastModifiedDate Instant
+}
+
+entity Task {
+  title String required maxlength(200)
+  description String maxlength(1000)
+  dueDate LocalDate
+  priority TaskPriority
+  status TaskStatus required
+  completedAt Instant
+  createdAt Instant required
+  updatedAt Instant
+}
+
+entity Usage {
+  date LocalDate required
+  apiCalls Integer required
+  tasksCreated Integer required
+  tasksCompleted Integer required
+  uniqueUsers Integer
+  createdAt Instant required
+}
+
+entity Billing {
+  periodStart LocalDate required
+  periodEnd LocalDate required
+  apiCalls Integer required
+  activeUsers Integer required
+  totalTasks Integer required
+  creditsUsed Integer required
+  estimatedCost BigDecimal required min(0) max(10000)
+  status BillingStatus required
+  dueDate LocalDate required
+  paidAt Instant
+}
+
+relationship OneToMany {
+  Tenant{appUser} to AppUser{tenant}
+}
+
+relationship OneToMany {
+  Tenant{task} to Task{tenant}
+}
+
+relationship OneToMany {
+  Tenant{usage} to Usage{tenant}
+}
+
+relationship OneToMany {
+  Tenant{billing} to Billing{tenant}
+}
+
+relationship OneToMany {
+  AppUser{task} to Task{appUser}
+}
+
+dto * with mapstruct
+service all with serviceClass
+

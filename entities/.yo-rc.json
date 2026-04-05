@@ -1,0 +1,23 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "jwt",
+    "baseName": "tanan_task",
+    "buildTool": "maven",
+    "clientFramework": "react",
+    "databaseType": "sql",
+    "devDatabaseType": "h2Disk",
+    "enableTranslation": true,
+    "entities": ["Task", "AppUser", "Tenant", "Usage", "Billing"],
+    "jhipsterVersion": "9.0.0",
+    "jwtSecretKey": "MjIxODc0NDEwMzQ3ZTgxMzkyMDAzMzgxYzM4OGMxNjczZTdmOTFkZTVlZDhmZTJiNmNjOTAyM2IxM2E5MjAwZjE1NWVlZDcwMGY3YjM0NzUzYzkyN2ZjN2U1MGYyMzQzYTgyOWUwZmM4ZjgxM2UzY2Y1NzZjNTY5MGFmZWUyZWM=",
+    "languages": ["en", "fa"],
+    "lastLiquibaseTimestamp": 1775411557000,
+    "monorepository": true,
+    "nativeLanguage": "en",
+    "packageName": "com.tanan.task",
+    "prodDatabaseType": "postgresql",
+    "serverPort": "8080",
+    "skipCommitHook": true
+  }
+}
